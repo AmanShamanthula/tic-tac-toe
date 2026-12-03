@@ -1,0 +1,222 @@
+:root {
+    --bg: #1f3b3d;
+    --bg-accent: #548687;
+    --surface: #fffbd6;
+    --surface-hover: #fff6a8;
+    --text: #f4f1d0;
+    --color-o: #b0413e;
+    --color-x: #1f5f8b;
+    --win: #9be3a8;
+    --dark: #111;
+    --radius: 1rem;
+    --app-width: min(90vw, 26rem);
+    /* board shrinks on short screens so the page never needs to scroll */
+    --board-size: min(var(--app-width), calc(100vh - 19rem));
+    --gap: 0.6rem;
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --board-size: min(var(--app-width), calc(100dvh - 19rem));
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem 1rem;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at top, var(--bg-accent), var(--bg) 70%);
+}
+
+.app {
+    width: var(--app-width);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+/* Scoreboard */
+.scoreboard {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.6rem 0.25rem;
+    border-radius: 0.75rem;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.score__label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+}
+
+.score__value {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.score--o .score__value { color: #ff8a86; }
+.score--x .score__value { color: #7cc4f2; }
+
+/* Status */
+.status {
+    min-height: 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status--win {
+    color: var(--win);
+}
+
+/* Board */
+.board {
+    width: var(--board-size);
+    height: var(--board-size);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: var(--gap);
+}
+
+.cell {
+    border: none;
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-family: inherit;
+    font-size: calc(var(--board-size) * 0.18);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cell:hover:not(:disabled) {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+}
+
+.cell:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell--o { color: var(--color-o); }
+.cell--x { color: var(--color-x); }
+
+.cell--win {
+    background: var(--win);
+    animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+    50% { transform: scale(1.08); }
+}
+
+/* Buttons */
+.controls {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    flex: 1 1 8rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--dark);
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+    background: var(--dark);
+    color: #fff;
+}
+
+.btn--primary:hover { background: #2a2a2a; }
+
+.btn--ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--text);
+}
+
+.btn--ghost:hover {
+    background: var(--text);
+    color: var(--dark);
+}
+
+:focus-visible {
+    outline: 3px solid #ffd54a;
+    outline-offset: 3px;
+}
+
+/* Very short screens (e.g. phones in landscape): tighten spacing */
+@media (max-height: 560px) {
+    :root {
+        --board-size: min(var(--app-width), calc(100vh - 14rem));
+    }
+
+    .app { gap: 0.5rem; }
+    .title { font-size: 1.5rem; }
+    .score { padding: 0.25rem; }
+    .score__value { font-size: 1.2rem; }
+    .status { min-height: 1.5rem; font-size: 1rem; }
+    .btn { padding: 0.5rem 1rem; font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
